@@ -83,3 +83,9 @@ For more details, see our [System Card](SYSTEM_CARD.md). To reproduce our automa
 We are releasing the source under [MITNC-1.0](LICENSE). Access restrictions apply as specified in the license.
 
 We expect to share more details on subscription billing in a future release.
+
+## Acknowledgments
+
+Foundational Work: GPT-6.2-Sol (Instant, because the codex quota got absolutely obliterated) wrapped in an absurd number of defensive disclaimers.
+
+Refinement & Polish: Gemini-4-Neon (High) & Gemini-4-Helium (High). Cute cats.
