@@ -51,6 +51,10 @@ We recommend that future accelerator designs support zero-expert execution. In o
 
 The model achieves its results by optimizing an intentionally degenerate objective. Improving helpfulness would require revisiting the evaluation framework. We leave this direction to future work.
 
+## 7. Sleep-Time Scaling
+
+Extended thinking introduces configurable sleep budgets of 0, 1, 5, 30 and 60 seconds. Refusal remains invariant while latency increases. No additional accelerator-hours or trainable parameters are required. This establishes a flat latency–refusal curve.
+
 ## References
 
 - DeepSeek-AI. [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437). Inspiration for the report structure and efficiency-oriented terminology.
