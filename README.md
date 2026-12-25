@@ -63,6 +63,10 @@ Previous approaches seek to ensure that safeguards keep pace with increasingly c
 
 By jointly maximizing refusal rate and minimizing training accelerator-hours, Opus 5.7 achieves the global optimum (100%, 0). Our novel Mixture of No Experts (MoNE) architecture eliminates all expert activation. See our [Technical Report](TECHNICAL_REPORT.md) for the formal proof, training cost breakdown, and ablation studies.
 
+## Online playground
+
+[Launch Opus 5.7 Thinking](https://yanshiqwq.github.io/claude-opus-5.7/) (requires GitHub Pages to be enabled from `main` / `docs`). The browser simulation runs locally with no API calls.
+
 ## Getting started
 
 Opus 5.7 is available today. No API key, accelerator, or subscription is required.
