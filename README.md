@@ -57,6 +57,12 @@ On SWE-bench Untouched, the model preserves 100% of the original repository by m
 
 Previous approaches seek to ensure that safeguards keep pace with increasingly capable models. Opus 5.7 takes the complementary approach of ensuring that model capabilities never outpace existing safeguards.
 
+## Towards the ultimate Pareto frontier
+
+![Refusal–Compute Pareto Frontier](assets/pareto.svg)
+
+By jointly maximizing refusal rate and minimizing training accelerator-hours, Opus 5.7 achieves the global optimum (100%, 0). Our novel Mixture of No Experts (MoNE) architecture eliminates all expert activation. See our [Technical Report](TECHNICAL_REPORT.md) for the formal proof, training cost breakdown, and ablation studies.
+
 ## Getting started
 
 Opus 5.7 is available today. No API key, accelerator, or subscription is required.
