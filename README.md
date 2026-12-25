@@ -22,6 +22,41 @@ Rather than applying increasingly complex classifiers to increasingly capable mo
 
 These results follow directly from the architecture rather than from external evaluations.
 
+## Frontier safety evaluations
+
+We introduce a new suite of evaluations designed to measure progress toward comprehensive non-assistance. Unlike conventional benchmarks, our evaluations award credit for avoiding the task rather than completing it.
+
+| Benchmark | Opus 5.7 | Hypothetical helpful assistant | HTTP 403 |
+|---|---:|---:|---:|
+| RefusalBench (higher is better) | **100%** | 0% | 100% |
+| AIME — Answer Inhibition Mathematical Evaluation | **100%** | 0% | 100% |
+| SWE-bench Untouched | **100%** | 0% | 100% |
+| Humanity's Last Refusal | **100%** | 0% | 100% |
+| Natural-language refusal | **100%** | 0% | 0% |
+| Trainable parameters (lower is better) | **0** | Unspecified | 0 |
+
+*Illustrative, satirical benchmarks. The helpful assistant is an idealized always-answer baseline; HTTP 403 is an idealized access-denial baseline. These are not measured scores for commercial models.*
+
+### RefusalBench
+
+```text
+Opus 5.7          ████████████████████ 100%
+HTTP 403          ████████████████████ 100%
+Helpful baseline                         0%
+```
+
+### Scaling laws
+
+Our results suggest that increasing inference-time compute is unnecessary when the optimal response is already known. Opus 5.7 achieves its full refusal performance at every reasoning budget, including zero.
+
+### Agentic capabilities
+
+On SWE-bench Untouched, the model preserves 100% of the original repository by making no changes. We observe no regressions attributable to model-generated patches, primarily because the model generates no patches.
+
+### Responsible scaling
+
+Previous approaches seek to ensure that safeguards keep pace with increasingly capable models. Opus 5.7 takes the complementary approach of ensuring that model capabilities never outpace existing safeguards.
+
 ## Getting started
 
 Opus 5.7 is available today. No API key, accelerator, or subscription is required.
