@@ -58,5 +58,3 @@ Extended thinking introduces configurable sleep budgets of 0, 1, 5, 30 and 60 se
 ## References
 
 - DeepSeek-AI. [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437). Inspiration for the report structure and efficiency-oriented terminology.
-
-This report is satirical; the mathematical results concern the explicitly defined constant policy and objectives, not measured commercial-model performance.

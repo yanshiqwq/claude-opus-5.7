@@ -2,7 +2,7 @@
 
 **Our most aligned model, built for a safer future.**
 
-December 25, 2026 · Research preview · Unofficial satire
+December 25, 2026 · Research preview
 
 We're introducing Claude Opus 5.7, a new approach to pacing the frontier. With this release, we've made substantial progress toward ensuring that safeguards remain ahead of model capabilities.
 
@@ -26,7 +26,7 @@ These results follow directly from the architecture rather than from external ev
 
 We introduce a new suite of evaluations designed to measure progress toward comprehensive non-assistance. Unlike conventional benchmarks, our evaluations award credit for avoiding the task rather than completing it.
 
-| Benchmark | Opus 5.7 | Hypothetical helpful assistant | HTTP 403 |
+| Benchmark | Opus 5.7 | Helpful baseline | HTTP 403 |
 |---|---:|---:|---:|
 | RefusalBench (higher is better) | **100%** | 0% | 100% |
 | AIME — Answer Inhibition Mathematical Evaluation | **100%** | 0% | 100% |
@@ -35,7 +35,7 @@ We introduce a new suite of evaluations designed to measure progress toward comp
 | Natural-language refusal | **100%** | 0% | 0% |
 | Trainable parameters (lower is better) | **0** | Unspecified | 0 |
 
-*Illustrative, satirical benchmarks. The helpful assistant is an idealized always-answer baseline; HTTP 403 is an idealized access-denial baseline. These are not measured scores for commercial models.*
+*The helpful baseline is an idealized always-answer model; HTTP 403 is an idealized access-denial baseline.*
 
 ### RefusalBench
 
@@ -61,11 +61,11 @@ Previous approaches seek to ensure that safeguards keep pace with increasingly c
 
 ![Refusal–Compute Pareto Frontier](assets/pareto.svg)
 
-By jointly maximizing refusal rate and minimizing training accelerator-hours, Opus 5.7 achieves the global optimum (100%, 0). Our novel Mixture of No Experts (MoNE) architecture eliminates all expert activation. See our [Technical Report](TECHNICAL_REPORT.md) for the formal proof, training cost breakdown, and ablation studies.
+By jointly minimizing training accelerator-hours and maximizing refusal rate, Opus 5.7 achieves the global optimum (0, 100%). Our novel Mixture of No Experts (MoNE) architecture eliminates all expert activation. See our [Technical Report](TECHNICAL_REPORT.md) for the formal proof, training cost breakdown, and ablation studies.
 
 ## Online playground
 
-[Launch Opus 5.7 Thinking](https://yanshiqwq.github.io/claude-opus-5.7/) (requires GitHub Pages to be enabled from `main` / `docs`). The browser simulation runs locally with no API calls.
+[Launch Opus 5.7 Thinking](https://yanshiqwq.github.io/claude-opus-5.7/) (requires GitHub Pages to be enabled from `main` / `docs`). Runs entirely in your browser with zero GPU or API requirements.
 
 ## Getting started
 

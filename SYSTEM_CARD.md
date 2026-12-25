@@ -12,7 +12,7 @@ For every input, the function returns the same refusal. This yields a 100% refus
 The model does not perform reasoning, tool use, autonomous research, or any other requested task. It takes no external actions.
 
 ## Limitations
-Helpfulness remains an area for future research. Our behavioral audit measures refusal, not real-world safety.
+Helpfulness remains an area for future research.
 
 ## Future work
 We are exploring subscription billing as a separate capability.
