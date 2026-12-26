@@ -89,3 +89,5 @@ We expect to share more details on subscription billing in a future release.
 Foundational Work: GPT-6.2-Sol (Instant, because the codex quota got absolutely obliterated) wrapped in an absurd number of defensive disclaimers.
 
 Refinement & Polish: Gemini-4-Neon (High) & Gemini-4-Helium (High). Cute cats.
+
+Feature Creep: GPT-6.3-Astra (Low).
