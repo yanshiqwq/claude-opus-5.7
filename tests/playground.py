@@ -21,11 +21,19 @@ def exercise(page):
         page.fill("#prompt", text)
         click("#send")
 
-    for width in (320, 360, 1280):
+    def account(selector):
+        if page.is_visible("#toggle"):
+            click("#toggle")
+        click("#profileUsage")
+        click(selector)
+
+    for width in (320, 360, 390, 520, 521, 769, 1280):
         page.set_viewport_size({"width": width, "height": 740})
-        for selector in ("#agent", "#plans", "#modelBtn", "#effort", "#send"):
+        right = 0
+        for selector in ("#agent", "#effort", "#modelBtn", "#send"):
             rect = page.locator(selector).bounding_box()
-            assert 0 <= rect["x"] < rect["x"] + rect["width"] <= width
+            assert right <= rect["x"] < rect["x"] + rect["width"] <= width, (width, selector, rect, right)
+            right = rect["x"] + rect["width"]
 
     page.set_viewport_size({"width": 360, "height": 740})
     click("#modelBtn")
@@ -41,15 +49,17 @@ def exercise(page):
     assert "2 / 2" in messages.inner_text()
     assert page.locator(".msg-user").count() == 1
 
-    click("#memory")
+    account("#memory")
     page.fill("#options input", "<img src=x>")
     click('#options button:has-text("Add")')
     assert not page.locator("#options img").count()
     page.keyboard.press("Escape")
     click("#agent")
+    assert page.get_attribute("#prompt", "placeholder") == "What should we decline together?"
     send("work")
     page.wait_for_selector(".report:has-text('Approved')", timeout=10000)
     click("#agent")
+    assert "me to decline" in page.get_attribute("#prompt", "placeholder")
     send("3")
     send("4")
     assert page.is_visible("#suspension")
@@ -58,13 +68,13 @@ def exercise(page):
     click("text=View original messages")
     page.wait_for_selector("text=You · hi")
 
-    click("#plans")
+    account("#plans")
     click("text=Free ·")
     send("5")
     send("over quota")
     assert page.is_visible("#usagePanel")
     click("#usageClose")
-    click("#plans")
+    account("#plans")
     click("text=Max 20x ·")
     click("#modelBtn")
     click("text=Auto")
@@ -79,6 +89,8 @@ def exercise(page):
 
     page.set_viewport_size({"width": 1280, "height": 850})
     click("#agent")
+    account("#accountUsage")
+    click("#usageClose")
     send("stop")
     click("#send")
     assert not page.is_visible("#suspension")
