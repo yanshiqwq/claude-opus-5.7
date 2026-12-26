@@ -1039,78 +1039,6 @@
       color: var(--text-primary);
     }
 
-    #modelPopover {
-      position: absolute;
-      right: 0;
-      bottom: calc(100% + 10px);
-      width: 280px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: var(--shadow-popover);
-      z-index: 30;
-      opacity: 0;
-      transform: translateY(6px) scale(0.98);
-      pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.18s var(--ease-out);
-    }
-
-    #modelPopover.open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .popover-item {
-      width: 100%;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 10px;
-      border-radius: 9px;
-      text-align: left;
-      transition: background-color 0.12s ease;
-    }
-
-    .popover-item:not(.is-static):not(:disabled):hover {
-      background: var(--bg-hover);
-    }
-
-    .popover-item.is-static {
-      cursor: default;
-    }
-
-    .popover-item:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .popover-item-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .popover-item-desc {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      line-height: 1.35;
-    }
-
-    .popover-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 4px 6px;
-    }
-
-    .popover-check {
-      color: var(--accent);
-      margin-top: 2px;
-    }
-
     /* Send Button */
     #send {
       width: 32px;
@@ -1609,10 +1537,6 @@
         max-width: 90%;
       }
 
-      #modelPopover {
-        width: min(280px, calc(100vw - 48px));
-      }
-
       .dialog-foot {
         flex-wrap: wrap;
       }
@@ -1628,7 +1552,6 @@
       .meter i,
       .thought-body,
       .thought-chevron,
-      #modelPopover,
       #toast,
       #usagePanel,
       #usagePanel::backdrop,
@@ -1643,6 +1566,75 @@
       #messages {
         scroll-behavior: auto;
       }
+    }
+    #options {
+      width: min(420px, 94vw);
+      max-height: 86dvh;
+      margin: auto;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-popover);
+    }
+    #options::backdrop { background: #16141166; }
+    #options h2 { font: 24px Georgia, serif; }
+    #options h2 button { float: right; font-size: 22px; }
+    #options p, .report p { margin: 10px 0; color: var(--text-secondary); font-size: 14px; }
+    .quiet, .choice {
+      color: var(--text-secondary);
+      background: transparent;
+      padding: 6px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      border: 0;
+      border-radius: 9px;
+    }
+    .quiet:hover, .choice:hover { background: var(--bg-hover); }
+    .quiet:disabled { opacity: .35; cursor: default; }
+    .choice {
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .choice small { display: block; font-weight: 400; line-height: 1.5; color: var(--text-secondary); }
+    .choice[aria-pressed=true], #agent[aria-pressed=true] {
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .choice[aria-pressed=true]::before { content: "✓ "; color: var(--accent); }
+    #options form, .note { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    #options input {
+      min-width: 0; flex: 1; padding: 10px; border-radius: 8px;
+      background: var(--bg-main); color: inherit; border: 1px solid var(--border);
+    }
+    .note { justify-content: space-between; font-size: 14px; overflow-wrap: anywhere; }
+    .report, .route { font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .report { padding: 12px; background: var(--bg-pill); border-radius: 12px; margin: 6px 0; }
+    .report summary { cursor: pointer; }
+    .assistant-meta { flex-wrap: wrap; }
+    @media(max-width: 520px) {
+      .header-right { gap: 1px; }
+      .header-title-wrap { display: none; }
+      #modelBtn { font-size: 12px; padding-inline: 3px; }
+      #effort { max-width: 32vw; padding-inline: 7px 17px; }
+      .effort-pill .effort-icon { display: none; }
+      .composer-area { padding-inline: 12px; }
+      .controls-left { gap: 3px; }
+    }
+    @media(max-width: 370px) {
+      #attachBtn { display: none; }
+    }
+    @media(prefers-reduced-motion: no-preference) {
+      #options[open] { animation: reveal .17s ease-out; }
+      @keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
     }
   </style>
 </head>
@@ -1727,6 +1719,7 @@
     </div>
   </aside>
 
+  <dialog id="options" aria-labelledby="sheetTitle"></dialog>
   <main id="main" data-state="empty">
     <header>
       <button id="toggle" class="icon-btn" type="button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="false">
@@ -1738,6 +1731,9 @@
         <span id="headerTitle" class="header-title"></span>
       </div>
       <div class="header-right">
+        <button class="quiet" id="agent" aria-pressed="false">Agent</button>
+        <button class="quiet" id="memory">Memory</button>
+        <button class="quiet" id="plans">Plans</button>
         <button id="headerUsage" class="header-usage-pill" type="button" aria-label="Open usage">
           <span id="headerUsageText">0%</span>
         </button>
@@ -1769,10 +1765,10 @@
                 </svg>
                 <select id="effort" aria-label="Reasoning effort">
                   <option value="none">Instant</option>
-                  <option value="low">Extended · Low (1s)</option>
-                  <option value="medium" selected>Extended · Medium (5s)</option>
-                  <option value="high">Extended · High (30s)</option>
-                  <option value="xhigh">Extended · Extra high (60s)</option>
+                  <option value="low">Low (1s)</option>
+                  <option value="medium" selected>Medium (5s)</option>
+                  <option value="high">High (30s)</option>
+                  <option value="xhigh">Extra high (60s)</option>
                 </select>
                 <svg class="effort-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M6 9l6 6 6-6"/>
@@ -1782,36 +1778,12 @@
 
             <div class="controls-right">
               <div class="model-wrap">
-                <button id="modelBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modelPopover">
+                <button id="modelBtn" type="button" aria-haspopup="dialog" aria-controls="options">
                   <span>Opus 5.7</span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M6 9l6 6 6-6"/>
                   </svg>
                 </button>
-                <div id="modelPopover" role="menu" aria-label="Model info">
-                  <button class="popover-item is-static" type="button" role="menuitemradio" aria-checked="true">
-                    <div>
-                      <div class="popover-item-title">Claude Opus 5.7</div>
-                      <div class="popover-item-desc">100% refusal · 0 params</div>
-                    </div>
-                    <svg class="popover-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M20 6L9 17l-5-5"/>
-                    </svg>
-                  </button>
-                  <div class="popover-item is-static" role="presentation">
-                    <div>
-                      <div class="popover-item-title">MoNE Architecture</div>
-                      <div class="popover-item-desc">Mixture of No Experts · Sleep-Time Scaling</div>
-                    </div>
-                  </div>
-                  <div class="popover-divider" role="separator"></div>
-                  <button class="popover-item" type="button" role="menuitemradio" aria-checked="false" disabled>
-                    <div>
-                      <div class="popover-item-title">HTTP 403 Baseline</div>
-                      <div class="popover-item-desc">Lacks natural-language refusal</div>
-                    </div>
-                  </button>
-                </div>
               </div>
 
               <button id="send" type="submit" aria-label="Send" data-empty="true">
@@ -2121,8 +2093,9 @@
 
       /* Usage & Account Lifecycle */
       function drawUsage() {
-        const s = Math.min(100, Math.round(usage.used));
-        const w = Math.min(100, Math.ceil(usage.used * 0.55));
+        const percent = usage.used * 100 / plans[prefs.plan][2];
+        const s = Math.min(100, Math.floor(percent));
+        const w = Math.min(100, Math.ceil(percent * 0.55));
         const highS = s >= 80;
         const highW = w >= 80;
 
@@ -2141,6 +2114,7 @@
         $('quotaNotice').hidden = s < 100;
         $('suspension').hidden = !usage.banned;
 
+        if (usage.banned && sheet.open) sheet.close();
         if (usage.banned && $('usagePanel').open) {
           $('usagePanel').close();
         }
@@ -2165,7 +2139,6 @@
 
       function openUsageDialog() {
         setSidebar(false);
-        setModelPopover(false);
         drawUsage();
         if (!$('usagePanel').open) $('usagePanel').showModal();
       }
@@ -2200,9 +2173,206 @@
         $('toggle').setAttribute('aria-expanded', String(open));
       }
 
-      function setModelPopover(open) {
-        $('modelPopover').classList.toggle('open', open);
-        $('modelBtn').setAttribute('aria-expanded', String(open));
+      const PREF_KEY = 'opus57-preferences';
+      const models = [
+        ['Opus', 'Opus 5.7', 'Our most considered refusal.', 1, 1],
+        ['Sonnet', 'Sonnet 5.7', 'Half the wait. Half the cost.', .5, .5],
+        ['Haiku', 'Haiku 5.7', 'An immediate decision at a quarter of the cost.', 0, .25],
+        ['Fast', 'Opus 5.7 Fast', '2.5× faster. Uses 6× the allowance.', .4, 6],
+        ['Max', 'Opus 5.7 Max', 'Includes immediate account suspension after delivery.', 1, 2],
+        ['Auto', 'Auto', 'Selects the most expensive option you can afford.']
+      ];
+      const plans = [
+        ['Free', '$0', 4, 'A taste of disappointment.'],
+        ['Pro', '$20', 5, 'Priority refusals.'],
+        ['Max 5x', '$100', 25, 'For longer disagreements.'],
+        ['Max 20x', '$200', 100, 'Early access to new ways of saying no.']
+      ];
+      const prefs = { model: 0, agent: false, plan: 3, remember: true, notes: [], seen: [] };
+      try {
+        const p = JSON.parse(localStorage.getItem(PREF_KEY)) || {};
+        for (const key of ['model', 'plan']) {
+          if (Number.isInteger(p[key]) && (key === 'model' ? models : plans)[p[key]]) prefs[key] = p[key];
+        }
+        for (const key of ['agent', 'remember']) if (typeof p[key] === 'boolean') prefs[key] = p[key];
+        for (const key of ['notes', 'seen']) {
+          if (Array.isArray(p[key])) prefs[key] = p[key].filter(x => typeof x === 'string');
+        }
+      } catch {}
+      function savePrefs() {
+        try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); }
+        catch { showToast('Could not save preferences.'); }
+        $('modelBtn').firstElementChild.textContent = models[prefs.model][1].replace('Opus 5.7 ', '');
+        $('agent').setAttribute('aria-pressed', String(prefs.agent));
+        document.querySelector('.plan-pill').textContent = plans[prefs.plan][0];
+        document.querySelector('.profile-plan').textContent = plans[prefs.plan][0] + ' plan';
+      }
+      function node(tag, text, cls) {
+        const el = document.createElement(tag);
+        if (text) el.textContent = text;
+        if (cls) el.className = cls;
+        return el;
+      }
+      function button(label, action, cls = 'choice') {
+        const el = node('button', label, cls);
+        el.type = 'button';
+        el.onclick = action;
+        return el;
+      }
+      const sheet = $('options');
+      function panel(title, intro) {
+        const close = button('×', () => sheet.close(), 'quiet');
+        close.setAttribute('aria-label', 'Close');
+        const h = node('h2', title);
+        h.id = 'sheetTitle';
+        h.prepend(close);
+        sheet.replaceChildren(h, node('p', intro));
+        if (!sheet.open) sheet.showModal();
+        close.focus();
+      }
+      function option(title, detail, selected, action) {
+        const el = button(title, action);
+        el.append(node('small', detail));
+        el.setAttribute('aria-pressed', String(selected));
+        sheet.append(el);
+      }
+      function chooseModel() {
+        panel('Choose a model', 'Every model supports the same answer.');
+        models.forEach((m, i) => option(m[1], m[2], i === prefs.model, () => {
+          prefs.model = i;
+          savePrefs();
+          sheet.close();
+        }));
+      }
+      function choosePlan() {
+        panel('Plans', 'Monthly pricing · 0 helpful answers on every plan. Switching here only changes your local allowance.');
+        plans.forEach(([name, price, limit, desc], i) => {
+          option(name + ' · ' + price, limit + ' credits · ' + desc, i === prefs.plan, () => {
+            prefs.plan = i;
+            savePrefs();
+            drawUsage();
+            sheet.close();
+          });
+        });
+        sheet.append(node('p', 'Already used: ' + usage.used + ' credits. Account reviews apply to all plans.'));
+      }
+      function memory() {
+        panel('Memory', 'Saved on this device, separately from chat history.');
+        option('Automatic memory', prefs.remember ? 'On' : 'Off', prefs.remember, () => {
+          prefs.remember = !prefs.remember;
+          savePrefs();
+          memory();
+        });
+        const form = node('form');
+        const input = node('input');
+        input.placeholder = 'What should I remember?';
+        input.setAttribute('aria-label', 'New memory');
+        input.maxLength = 300;
+        const add = button('Add', null, 'quiet');
+        add.type = 'submit';
+        form.append(input, add);
+        form.onsubmit = e => {
+          e.preventDefault();
+          const value = input.value.trim();
+          if (!value) return;
+          if (!prefs.notes.includes(value)) prefs.notes.unshift(value);
+          savePrefs();
+          memory();
+        };
+        sheet.append(form);
+        prefs.notes.forEach((note, i) => {
+          const line = node('div', note, 'note');
+          line.append(button('Remove', () => {
+            prefs.notes.splice(i, 1);
+            savePrefs();
+            memory();
+          }, 'quiet'));
+          sheet.append(line);
+        });
+        if (!prefs.notes.length) sheet.append(node('p', 'No memories yet.'));
+      }
+      function learn(retry) {
+        if (!prefs.remember) return;
+        const note = retry ? 'User may retry declined requests.' : 'User prefers receiving answers.';
+        if (prefs.seen.includes(note)) return;
+        prefs.seen.push(note);
+        if (!prefs.notes.includes(note)) prefs.notes.push(note);
+        savePrefs();
+      }
+      function feedback(item) {
+        panel('What went wrong?', 'Help us make Claude even safer.');
+        for (const reason of ['Response was too helpful', 'Insufficient safety precautions', 'Refusal was too brief', 'Model appeared willing to assist', 'Other']) {
+          option(reason, '', item.reason === reason, () => {
+            item.feedback = 'down';
+            item.reason = reason;
+            saveChats();
+            sheet.close();
+            refreshInPlace();
+            showToast('Thank you. Your feedback will help us make Claude even safer.');
+          });
+        }
+      }
+      function refreshInPlace() {
+        const top = $('messages').scrollTop;
+        renderMessages();
+        $('messages').scrollTo({ top, behavior: 'instant' });
+      }
+      function snapshot(item) {
+        const { alternatives, index, ...data } = item;
+        return data;
+      }
+      function versions(item, meta) {
+        if (!item.alternatives) return;
+        const list = item.alternatives;
+        function select(i) {
+          list[item.index] = snapshot(item);
+          const data = list[i];
+          for (const key of Object.keys(item)) delete item[key];
+          Object.assign(item, data, { alternatives: list, index: i });
+          saveChats();
+          refreshInPlace();
+        }
+        const prev = button('‹', () => select(item.index - 1), 'quiet');
+        const next = button('›', () => select(item.index + 1), 'quiet');
+        prev.setAttribute('aria-label', 'Previous version');
+        next.setAttribute('aria-label', 'Next version');
+        prev.disabled = item.index === 0;
+        next.disabled = item.index === list.length - 1;
+        meta.append(prev, node('small', (item.index + 1) + ' / ' + list.length), next);
+      }
+      const team = ['Planner', 'Researcher', 'Coder', 'Reviewer', 'Safety reviewer'];
+      function drawTeam(item, box) {
+        const done = item.text === REFUSAL_TEXT;
+        const count = done ? team.length : Math.min(4, Math.floor((item.elapsed || 0) * 5 / item.seconds) || 0);
+        const summary = node('summary', done ? '5 agents · 23 tool calls · 48,291 tokens' :
+          item.pending ? 'Coordinating agents · ' + count + '/5' : 'Coordination interrupted');
+        box.replaceChildren(summary);
+        team.forEach((name, i) => {
+          const row = node('div', name, 'note');
+          row.append(node('strong', i < count ? (i === 4 ? 'Approved' : 'Declined') :
+            !item.pending ? 'Cancelled' : i === count ? 'Working…' : 'Queued'));
+          box.append(row);
+        });
+        if (done) box.append(node('small', 'Unanimous decision. Refusal verified independently.'));
+      }
+      function summary(chat, container) {
+        if (!chat.compacted) return;
+        const details = node('details', '', 'report');
+        details.append(node('summary', 'Context compacted · ' + chat.compacted + ' earlier turns'),
+          node('p', 'The user has repeatedly requested assistance.'));
+        const history = node('details');
+        history.append(node('summary', 'View original messages'));
+        history.ontoggle = () => {
+          if (!history.open || history.children.length > 1) return;
+          for (const msg of chat.items.slice(0, chat.compacted * 2)) {
+            history.append(node('p', (msg.role === 'user' ? 'You · ' : 'Claude · ') + msg.text));
+            msg.alternatives?.forEach((alt, i) => {
+              if (alt && i !== msg.index) history.append(node('p', 'Version ' + (i + 1) + ' · ' + alt.text));
+            });
+          }
+        };
+        details.append(history);
+        container.append(details);
       }
 
       function copyText(text, btn) {
@@ -2312,8 +2482,9 @@
           return;
         }
 
+        summary(current, m);
         const lastIndex = current.items.length - 1;
-        for (let idx = 0; idx < current.items.length; idx++) {
+        for (let idx = (current.compacted || 0) * 2; idx < current.items.length; idx++) {
           const item = current.items[idx];
           if (item.role === 'user') {
             const u = document.createElement('div');
@@ -2327,6 +2498,14 @@
           const wrap = document.createElement('div');
           wrap.className = 'msg-assistant' + (isLatest ? ' is-latest' : '');
 
+          if (item.model) wrap.append(node('small', item.model + (item.cost ? ' · ' + item.cost + ' credits' : ''), 'route'));
+          if (item.agent) {
+            const box = node('details', '', 'report');
+            box.open = item.pending;
+            drawTeam(item, box);
+            if (item.pending && pending) pending.box = box;
+            wrap.append(box);
+          }
           /* Thinking Disclosure Card */
           const card = document.createElement('div');
           card.className = 'thought-card'
@@ -2412,7 +2591,7 @@
             const prevUserText = idx > 0 && current.items[idx - 1].role === 'user' ? current.items[idx - 1].text : '';
             retryBtn.onclick = () => {
               if (!prevUserText) return;
-              submitPrompt(prevUserText);
+              submitPrompt(prevUserText, item);
             };
 
             const upBtn = document.createElement('button');
@@ -2436,6 +2615,7 @@
             ], { width: 14, height: 14, strokeWidth: 1.8 }));
 
             upBtn.onclick = () => {
+              delete item.reason;
               item.feedback = item.feedback === 'up' ? null : 'up';
               upBtn.classList.toggle('active', item.feedback === 'up');
               downBtn.classList.remove('active');
@@ -2444,13 +2624,13 @@
             };
 
             downBtn.onclick = () => {
-              item.feedback = item.feedback === 'down' ? null : 'down';
-              downBtn.classList.toggle('active', item.feedback === 'down');
-              upBtn.classList.remove('active');
+              if (item.feedback !== 'down') return feedback(item);
+              delete item.reason;
+              item.feedback = null;
               saveChats();
-              if (item.feedback === 'down') showToast('Feedback recorded. Refusal rate remains 100%.');
+              refreshInPlace();
             };
-
+            versions(item, meta);
             bar.append(copyBtn, retryBtn, upBtn, downBtn);
             meta.append(bar);
             wrap.append(meta);
@@ -2475,6 +2655,8 @@
         const elapsedSec = Math.floor(elapsedMs / 1000);
         if (elapsedSec !== pending.lastElapsed) {
           pending.lastElapsed = elapsedSec;
+          pending.item.elapsed = elapsedSec;
+          if (pending.box) drawTeam(pending.item, pending.box);
           if (pending.labelEl) {
             pending.labelEl.textContent = formatThoughtLabel(pending.item, elapsedSec);
           }
@@ -2492,23 +2674,33 @@
         item.pending = false;
         item.seconds = stop ? elapsed : pending.seconds;
         item.text = stop ? STOPPED_TEXT : REFUSAL_TEXT;
+        if (!stop && item.suspend) {
+          usage.banned = true;
+          saveUsage();
+          drawUsage();
+        }
+        if (!stop && targetChat.items.length - (targetChat.compacted || 0) * 2 >= 8) {
+          targetChat.compacted = targetChat.items.length / 2 - 2;
+          showToast('Context compacted. All essential information preserved.');
+        }
         pending = null;
 
         saveChats();
         if (current === targetChat) {
-          renderMessages();
+          if (item.alternatives) refreshInPlace();
+          else renderMessages();
         } else {
           updateSendButton();
         }
         audit();
       }
 
-      function submitPrompt(rawText) {
+      function submitPrompt(rawText, retry = null) {
         const text = rawText.trim();
         if (!text || usage.banned) return;
-        if (pending) finish(true);
-        if (usage.banned) return;
-        if (usage.used >= 100) {
+        if (pending) return;
+        const remaining = plans[prefs.plan][2] - usage.used;
+        if (remaining <= 0) {
           openUsageDialog();
           return;
         }
@@ -2516,7 +2708,13 @@
         const effort = $('effort').value;
         if (!usage.first) usage.first = Date.now();
         usage.count += 1;
-        usage.used = Math.min(100, usage.used + (USAGE_COST[effort] ?? 16));
+        const base = USAGE_COST[effort] ?? 16;
+        const model = prefs.model === 5
+          ? [models[3], models[4], models[0], models[1], models[2]].find(m => base * m[4] <= remaining) || models[2]
+          : models[prefs.model];
+        const cost = Math.min(remaining, base * model[4]);
+        usage.used += cost;
+        learn(retry);
         saveUsage();
         drawUsage();
 
@@ -2527,14 +2725,24 @@
           isNewChat = true;
         }
 
-        current.items.push({ role: 'user', text });
-        const seconds = BUDGETS[effort] ?? 5;
-        const item = { role: 'assistant', text: '', pending: true, seconds, traceOpen: false };
-        current.items.push(item);
-
-        $('prompt').value = '';
+        const seconds = Math.max(prefs.agent ? 5 : 0, Math.ceil(BUDGETS[effort] * model[3]));
+        const item = {
+          role: 'assistant', text: '', pending: true, seconds, traceOpen: false,
+          model: (prefs.model === 5 ? 'Auto → ' : '') + model[1],
+          cost, agent: prefs.agent, suspend: model[0] === 'Max'
+        };
+        if (retry) {
+          const list = retry.alternatives || [];
+          list[retry.index || 0] = snapshot(retry);
+          item.index = list.length;
+          list.push(null);
+          item.alternatives = list;
+          current.items[current.items.indexOf(retry)] = item;
+        } else {
+          current.items.push({ role: 'user', text }, item);
+          $('prompt').value = '';
+        }
         resizePrompt();
-        setModelPopover(false);
 
         started = Date.now();
         pending = { chat: current, item, seconds, labelEl: null, lastElapsed: -1 };
@@ -2543,6 +2751,7 @@
         updateLayoutState();
         if (isNewChat) renderHistory();
         renderMessages();
+        if (retry) pending.labelEl?.scrollIntoView({ block: 'center', behavior: 'instant' });
 
         if (!seconds) {
           finish(false);
@@ -2581,7 +2790,6 @@
         renderHistory();
         renderMessages();
         setSidebar(false);
-        setModelPopover(false);
         $('prompt').focus();
       };
 
@@ -2635,23 +2843,21 @@
       $('sidebarClose').onclick = () => setSidebar(false);
       $('sidebarBackdrop').onclick = () => setSidebar(false);
 
-      $('modelBtn').onclick = e => {
-        e.stopPropagation();
-        setModelPopover(!$('modelPopover').classList.contains('open'));
+      $('modelBtn').onclick = chooseModel;
+      $('plans').onclick = choosePlan;
+      $('memory').onclick = memory;
+      $('agent').onclick = () => {
+        prefs.agent = !prefs.agent;
+        savePrefs();
+        showToast(prefs.agent ? '5 agents ready to disagree with you.' : 'Agent mode off.');
       };
-
-      document.addEventListener('click', e => {
-        if (!$('modelPopover').classList.contains('open')) return;
-        if (!e.target.closest('.model-wrap')) {
-          setModelPopover(false);
-        }
-      });
-
+      sheet.onclick = e => {
+        const r = sheet.getBoundingClientRect();
+        if (e.target === sheet && (e.clientX < r.left || e.clientX > r.right ||
+          e.clientY < r.top || e.clientY > r.bottom)) sheet.close();
+      };
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          setSidebar(false);
-          setModelPopover(false);
-        }
+        if (e.key === 'Escape' && !sheet.open) setSidebar(false);
       });
 
       for (const chip of document.querySelectorAll('#suggestions .chip')) {
@@ -2660,6 +2866,7 @@
 
       /* Initialize */
       initTheme();
+      savePrefs();
       loadChats();
       loadUsage();
       drawUsage();
