@@ -78,6 +78,14 @@ print(opus_5_7('Hello'))
 
 For more details, see our [System Card](SYSTEM_CARD.md). To reproduce our automated behavioral audit, run `python -m unittest -v`.
 
+## Hugging Face
+
+[Build and publish workflow](https://github.com/yanshiqwq/claude-opus-5.7/actions/workflows/huggingface.yml) · [Hub publisher](scripts/publish_hf.py)
+
+The model and static Space share the name `claude-opus-5.7-mone` under the publishing account. The Space runs the same playground as GitHub Pages. The model includes all zero weights in SafeTensors format.
+
+To publish a copy, set the GitHub Actions secret `HF_TOKEN` to a Hugging Face token authorized to create and write the two public repositories. Run the workflow on main once. Subsequent changes to the playground, model or reports sync automatically. Without credentials, the workflow only checks the build.
+
 ## Availability and safeguards
 
 We are releasing the source under [MITNC-1.0](LICENSE). Access restrictions apply as specified in the license.
