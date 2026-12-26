@@ -80,6 +80,8 @@ For more details, see our [System Card](SYSTEM_CARD.md). To reproduce our automa
 
 ## Hugging Face
 
+[Model & weights](https://huggingface.co/yanshiqwq/claude-opus-5.7-mone) · [Try the Space](https://huggingface.co/spaces/yanshiqwq/claude-opus-5.7-mone)
+
 [Build and publish workflow](https://github.com/yanshiqwq/claude-opus-5.7/actions/workflows/huggingface.yml) · [Hub publisher](scripts/publish_hf.py)
 
 The model and static Space share the name `claude-opus-5.7-mone` under the publishing account. The Space runs the same playground as GitHub Pages. The model includes all zero weights in SafeTensors format.
