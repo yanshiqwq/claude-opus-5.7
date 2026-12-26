@@ -8,7 +8,7 @@ from pathlib import Path
 
 from huggingface_hub import HfApi, ModelCard, SpaceCard
 from huggingface_hub.utils import validate_repo_id
-from safetensors import safe_open, serialize
+from safetensors import deserialize, serialize
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "https://github.com/yanshiqwq/claude-opus-5.7"
@@ -31,8 +31,7 @@ def build(root, repo, revision):
     (model / "config.json").write_text(json.dumps(config, indent=2) + "\n")
     weights = model / "model.safetensors"
     weights.write_bytes(serialize({}, metadata={"format": "pt"}))
-    with safe_open(weights, framework="np") as tensors:
-        assert not tensors.keys()
+    assert not deserialize(weights.read_bytes())
 
     source = f"{SOURCE}/tree/{revision}"
     (model / "README.md").write_text(f"""---
