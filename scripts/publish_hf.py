@@ -114,6 +114,9 @@ def main():
             api.upload_folder(repo_id=repo, repo_type=kind, folder_path=folder,
                               commit_message=f"Sync from GitHub {revision}")
             print(url)
+            if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+                with open(summary, "a", encoding="utf-8") as out:
+                    print(f"- [{kind.title()} · {repo}]({url})", file=out)
 
 
 if __name__ == "__main__":
