@@ -90,4 +90,4 @@ Foundational Work: GPT-6.2-Sol (Instant, because the codex quota got absolutely 
 
 Refinement & Polish: Gemini-4-Neon (High) & Gemini-4-Helium (High). Cute cats.
 
-Feature Creep: GPT-6.3-Astra (Low).
+Feature Creep: GPT-6.3-Astra (Low). Built an extension without a permit.
