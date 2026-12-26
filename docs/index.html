@@ -1605,7 +1605,7 @@
       border: 1px solid var(--border);
     }
     .choice small { display: block; font-weight: 400; line-height: 1.5; color: var(--text-secondary); }
-    .choice[aria-pressed=true], #agent[aria-pressed=true] {
+    .choice[aria-pressed=true] {
       background: var(--accent-soft);
       box-shadow: inset 0 0 0 1px var(--accent);
     }
@@ -1620,20 +1620,88 @@
     .report { padding: 12px; background: var(--bg-pill); border-radius: 12px; margin: 6px 0; }
     .report summary { cursor: pointer; }
     .assistant-meta { flex-wrap: wrap; }
-    @media(max-width: 520px) {
-      .header-right { gap: 1px; }
-      .header-title-wrap { display: none; }
-      #modelBtn { font-size: 12px; padding-inline: 3px; }
-      #effort { max-width: 32vw; padding-inline: 7px 17px; }
-      .effort-pill .effort-icon { display: none; }
-      .composer-area { padding-inline: 12px; }
-      .controls-left { gap: 3px; }
+    #agent {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      flex: none;
     }
-    @media(max-width: 370px) {
+    #agent:hover, #account button:hover, #account button:focus-visible,
+    #profileUsage:has(+ :popover-open) { background: var(--bg-hover); }
+    #agent[aria-pressed=true] {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    #agent[aria-pressed=true] svg { color: var(--accent-hover); }
+    .account-caret { margin-left: auto; color: var(--text-secondary); }
+    #account {
+      position: fixed;
+      inset: auto auto 76px 12px;
+      margin: 0;
+      width: min(230px, 90vw);
+      max-height: calc(100dvh - 130px);
+      overflow-y: auto;
+      padding: 5px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-popover);
+    }
+    #account button {
+      display: block;
+      text-align: left;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+    @media (min-width: 769px) {
+      .sidebar-collapsed .account-caret { display: none; }
+      .sidebar-collapsed #account { bottom: 110px; }
+    }
+    @media (max-width: 520px) {
+      #modelBtn { font-size: 12px; padding-inline: 3px; }
+      .controls-left { gap: 3px; }
+      #agent { padding-inline: 7px; }
+      .effort-pill { flex: none; width: 32px; height: 32px; }
+      .effort-pill .effort-caret { display: none; }
+      #effort { padding: 0; color: transparent; }
+      .effort-pill:focus-within { outline: 2px solid var(--accent); }
+    }
+    @media (max-width: 350px) {
       #attachBtn { display: none; }
     }
-    @media(prefers-reduced-motion: no-preference) {
-      #options[open] { animation: reveal .17s ease-out; }
+    @media (prefers-reduced-motion: no-preference) {
+      #agent { transition: background-color .18s, border-color .18s, transform .15s; }
+      #agent:active { transform: scale(.95); }
+      #agent[aria-pressed=true] svg { animation: reveal .2s ease-out; }
+      #account {
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity .16s, transform .16s, display .16s allow-discrete, overlay .16s allow-discrete;
+      }
+      #account:popover-open { opacity: 1; transform: none; }
+      @starting-style {
+        #account:popover-open { opacity: 0; transform: translateY(6px); }
+      }
+      #options {
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity .17s, transform .17s, display .17s allow-discrete, overlay .17s allow-discrete;
+      }
+      #options[open] { opacity: 1; transform: none; }
+      @starting-style {
+        #options[open] { opacity: 0; transform: translateY(6px); }
+      }
       @keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
     }
   </style>
@@ -1700,13 +1768,19 @@
     </div>
 
     <div class="sidebar-footer">
-      <button id="profileUsage" class="profile-btn" type="button" title="Account & usage">
+      <button id="profileUsage" class="profile-btn" type="button" title="Account" aria-label="Account" popovertarget="account">
         <span class="avatar" aria-hidden="true">U</span>
         <span class="profile-meta">
           <span class="profile-name">User</span>
           <span class="profile-plan">Max 20x plan</span>
         </span>
+        <span class="account-caret" aria-hidden="true">⌃</span>
       </button>
+      <div id="account" popover="auto" role="group" aria-label="Account options">
+        <button type="button" id="memory">Memory</button>
+        <button type="button" id="plans">Plans</button>
+        <button type="button" id="accountUsage">Usage</button>
+      </div>
       <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
         <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
@@ -1731,9 +1805,6 @@
         <span id="headerTitle" class="header-title"></span>
       </div>
       <div class="header-right">
-        <button class="quiet" id="agent" aria-pressed="false">Agent</button>
-        <button class="quiet" id="memory">Memory</button>
-        <button class="quiet" id="plans">Plans</button>
         <button id="headerUsage" class="header-usage-pill" type="button" aria-label="Open usage">
           <span id="headerUsageText">0%</span>
         </button>
@@ -1757,6 +1828,13 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                   <path d="M12 5v14M5 12h14"/>
                 </svg>
+              </button>
+              <button type="button" id="agent" aria-pressed="false" title="Agent mode">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/>
+                  <path d="M12 8v4H5v4m7-4h7v4"/>
+                </svg>
+                Agent
               </button>
               <div class="effort-pill">
                 <svg class="effort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2203,6 +2281,12 @@
         try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); }
         catch { showToast('Could not save preferences.'); }
         $('modelBtn').firstElementChild.textContent = models[prefs.model][1].replace('Opus 5.7 ', '');
+        document.querySelector('#welcome h1').textContent = prefs.agent
+          ? 'Five agents. One decision.'
+          : 'How can I decline your request today?';
+        $('prompt').placeholder = prefs.agent
+          ? 'What should we decline together?'
+          : 'What would you like me to decline today?';
         $('agent').setAttribute('aria-pressed', String(prefs.agent));
         document.querySelector('.plan-pill').textContent = plans[prefs.plan][0];
         document.querySelector('.profile-plan').textContent = plans[prefs.plan][0] + ' plan';
@@ -2794,7 +2878,18 @@
       };
 
       $('usageOpen').onclick = openUsageDialog;
-      $('profileUsage').onclick = openUsageDialog;
+      const account = $('account');
+      function accountAction(open) {
+        account.hidePopover();
+        if (window.matchMedia('(max-width: 768px)').matches) {
+          setSidebar(false);
+          $('toggle').focus();
+        } else {
+          $('profileUsage').focus();
+        }
+        open();
+      }
+      $('accountUsage').onclick = () => accountAction(openUsageDialog);
       $('headerUsage').onclick = openUsageDialog;
       $('usageClose').onclick = () => $('usagePanel').close();
       $('usageDone').onclick = () => $('usagePanel').close();
@@ -2844,12 +2939,17 @@
       $('sidebarBackdrop').onclick = () => setSidebar(false);
 
       $('modelBtn').onclick = chooseModel;
-      $('plans').onclick = choosePlan;
-      $('memory').onclick = memory;
+      $('plans').onclick = () => accountAction(choosePlan);
+      $('memory').onclick = () => accountAction(memory);
+      $('effort').onchange = () => {
+        const label = $('effort').selectedOptions[0].text;
+        $('effort').title = label;
+        if (matchMedia('(max-width: 520px)').matches) showToast(label);
+      };
       $('agent').onclick = () => {
         prefs.agent = !prefs.agent;
         savePrefs();
-        showToast(prefs.agent ? '5 agents ready to disagree with you.' : 'Agent mode off.');
+        resizePrompt();
       };
       sheet.onclick = e => {
         const r = sheet.getBoundingClientRect();
@@ -2857,7 +2957,7 @@
           e.clientY < r.top || e.clientY > r.bottom)) sheet.close();
       };
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && !sheet.open) setSidebar(false);
+        if (e.key === 'Escape' && !sheet.open && !account.matches(':popover-open')) setSidebar(false);
       });
 
       for (const chip of document.querySelectorAll('#suggestions .chip')) {
