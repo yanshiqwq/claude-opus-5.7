@@ -1,0 +1,40 @@
+name: Publish to Hugging Face
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - opus.py
+      - docs/index.html
+      - LICENSE
+      - TECHNICAL_REPORT.md
+      - SYSTEM_CARD.md
+      - scripts/publish_hf.py
+      - .github/workflows/huggingface.yml
+permissions:
+  contents: read
+concurrency:
+  group: huggingface-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'yanshiqwq/claude-opus-5.7'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install huggingface_hub==2.8.0 safetensors==0.8.0
+      - run: python scripts/publish_hf.py
+      - name: Publish model and Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::notice::Build only. Configure HF_TOKEN to publish."
+            exit 0
+          fi
+          python scripts/publish_hf.py --publish
